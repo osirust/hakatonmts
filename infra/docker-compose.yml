@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: gpthub
+      POSTGRES_PASSWORD: gpthub
+      POSTGRES_DB: gpthub
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/api.Dockerfile
+    environment:
+      GPTHUB_DATABASE_URL: postgresql+psycopg://gpthub:gpthub@postgres:5432/gpthub
+      GPTHUB_ENABLE_MOCK_LLM: "true"
+      GPTHUB_GENERAL_MODEL: qwen2.5-general
+      GPTHUB_CODE_MODEL: qwen2.5-coder
+      GPTHUB_VISION_MODEL: llava
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    environment:
+      WEBUI_AUTH: "False"
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  open-webui-data:
