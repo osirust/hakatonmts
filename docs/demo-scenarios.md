@@ -1,293 +1,292 @@
-# GPTHub Demo Scenarios and Video Script
+# GPTHub: сценарии демо и видеоскрипт
 
-Navigation: [README](../README.md) | [Official plan](gpthub-official-plan-2026-04-10.md) | [Architecture package](architecture.md)
+Навигация: [README](../README.md) | [Официальный план](gpthub-official-plan-2026-04-10.md) | [Архитектурный пакет](architecture.md)
 
-This document is the director's script for the `GPTHub` live demo and the final video submission. It is written to satisfy the official video requirements while keeping the story short, stable, and easy to record.
+Этот документ — режиссёрский скрипт для live-demo и финального видео `GPTHub`. Его задача — помочь записать понятное и стабильное видео, которое закрывает требования трека и не разваливается на импровизации.
 
 ## Обязательные сцены видео
 
-The video must visibly include:
+В видео обязательно должны быть видны:
 
-- application launch and short UI overview
-- standard text dialogue
-- automatic model or tool selection
-- manual model selection
-- work with at least one file
-- all implemented multimodal scenarios
-- long-term memory between messages or sessions
-- correct Markdown and code rendering
-- extra functionality
-- short closing summary
+- запуск приложения и короткий обзор интерфейса
+- обычный текстовый диалог
+- автоматический выбор модели или инструмента
+- ручной выбор модели
+- работа хотя бы с одним файлом
+- все реализованные мультимодальные сценарии
+- долгосрочная память между сообщениями или сессиями
+- корректное отображение Markdown и кода
+- дополнительная функция
+- короткий финальный вывод
 
-Target duration: `4:30`, not the full `5:00`.
+Целевая длина: `4:30`, а не полные `5:00`.
 
 ## Порядок показа
 
-1. Launch and overview
-2. Standard text chat
-3. Automatic routing
-4. Manual model selection
-5. File Q&A
-6. URL/web parsing
-7. Voice/audio
-8. Image understanding
-9. Image generation
-10. Long-term memory
-11. Markdown and code
-12. Extra feature
-13. Closing summary
+1. Запуск и обзор
+2. Обычный текстовый чат
+3. Автоматическая маршрутизация
+4. Ручной выбор модели
+5. Работа с файлом
+6. URL / web parsing
+7. Голос / аудио
+8. Анализ изображения
+9. Генерация изображения
+10. Долгосрочная память
+11. Markdown и код
+12. Дополнительная фича
+13. Короткий финальный вывод
 
 ## Видео 4:30 — точный сценарий
 
-### `0:00-0:20` Launch and UI overview
+### `0:00–0:20` Запуск и обзор интерфейса
 
-- Open the product from a clean browser tab
-- Show the single chat workspace
-- Point to:
+- открыть продукт с чистой вкладки браузера
+- показать единый чатовый workspace
+- коротко подсветить:
   - chat input
   - file upload
   - image upload
   - voice input
-  - manual model picker
-  - auto mode entry
+  - ручной model picker
+  - auto mode
 
-Narrator line:
+Текст диктора:
 
 `Перед вами GPTHub — единое AI-пространство на базе Open WebUI и MWS GPT, где текст, голос, изображения, файлы и веб-сценарии живут в одном чате.`
 
-### `0:20-0:45` Standard text chat
+### `0:20–0:45` Обычный текстовый чат
 
-- Ask a general task:
+- задать простой запрос:
   - `Составь короткий план созвона команды на сегодня.`
-- Show a natural text answer
+- показать обычный текстовый ответ
 
-Narrator line:
+Текст диктора:
 
-`Сначала покажем обычный текстовый сценарий. Пользователь работает с одним чатом и не переключается между разными сервисами.`
+`Сначала покажем базовый текстовый сценарий. Пользователь работает с одним чатом и не переключается между разными AI-сервисами.`
 
-### `0:45-1:10` Automatic model/tool selection
+### `0:45–1:10` Автоматический выбор модели или инструмента
 
-- Ask a coding or technical question:
+- задать технический или кодовый запрос:
   - `Спроектируй FastAPI endpoint для маршрутизации сообщений и верни пример JSON-ответа.`
-- Show that auto mode selected a coding route
-- Show explainable routing badge or trace
+- показать, что auto mode выбрал coding-route
+- показать бейдж маршрутизации или trace
 
-Narrator line:
+Текст диктора:
 
-`В автоматическом режиме GPTHub сам определяет тип задачи и выбирает подходящую модель или инструмент. В этом случае запрос уходит в coding-route, а система объясняет свой выбор.`
+`В автоматическом режиме GPTHub сам определяет тип задачи и выбирает подходящую модель или инструмент. Здесь запрос уходит в coding-route, а система объясняет свой выбор.`
 
-### `1:10-1:30` Manual model selection
+### `1:10–1:30` Ручной выбор модели
 
-- Open manual picker
-- Select a specific model from the MWS GPT list
-- Re-run a short prompt
+- открыть manual picker
+- выбрать конкретную модель из списка `MWS GPT`
+- повторить короткий запрос
 
-Narrator line:
+Текст диктора:
 
-`Если пользователю нужен полный контроль, он может вручную выбрать модель и продолжить разговор в том же интерфейсе без потери контекста.`
+`Если пользователю нужен полный контроль, он может вручную выбрать модель и продолжить работу в том же интерфейсе без потери контекста.`
 
-### `1:30-1:55` File Q&A
+### `1:30–1:55` Работа с файлом
 
-- Upload `demo_data/hackathon_rules_excerpt.md` or the real rules PDF
-- Ask:
+- загрузить `demo_data/hackathon_rules_excerpt.md` или безопасный rules PDF
+- спросить:
   - `Какие здесь дедлайны и риски для команды?`
-- Show cited answer
+- показать ответ с citations
 
-Narrator line:
+Текст диктора:
 
-`Теперь покажем сценарий работы с документом. Система извлекает содержимое, находит релевантные фрагменты и отвечает по файлу, а не галлюцинирует поверх пустого контекста.`
+`Теперь сценарий работы с документом. Система извлекает содержимое, находит релевантные фрагменты и отвечает по файлу, а не поверх пустого контекста.`
 
-### `1:55-2:20` URL and web parsing
+### `1:55–2:20` URL и web parsing
 
-- Paste a product or documentation URL
-- Ask:
+- вставить product или documentation URL
+- спросить:
   - `Выдели главное с этой страницы и скажи, как это использовать в нашем MVP.`
-- Show extracted page-based answer
+- показать извлечённый и осмысленный ответ
 
-Narrator line:
+Текст диктора:
 
-`Тот же поток работает и со ссылками. GPTHub извлекает главное содержимое страницы и добавляет его в общий диалоговый контекст.`
+`Тот же поток работает и со ссылками. GPTHub извлекает основное содержимое страницы и добавляет его в общий контекст диалога.`
 
-### `2:20-2:45` Voice and audio
+### `2:20–2:45` Голос и аудио
 
-- Record a short spoken question or upload an audio file
-- Show transcript and answer in the same chat
+- записать короткий голосовой вопрос или загрузить аудиофайл
+- показать transcript и ответ в том же чате
 
-Narrator line:
+Текст диктора:
 
-`Голосовой и аудио-сценарий не уводит пользователя в отдельный режим. Речь автоматически распознаётся, после чего ответ строится в том же чате и с тем же контекстом.`
+`Голосовой и аудио-сценарий не уводит пользователя в отдельный режим. Речь автоматически распознаётся, после чего ответ строится в том же диалоге.`
 
-### `2:45-3:10` Image understanding
+### `2:45–3:10` Анализ изображения
 
-- Upload a screenshot or interface image
-- Ask:
+- загрузить скриншот или image-файл
+- спросить:
   - `Что сломано на этом скриншоте и что стоит исправить перед демо?`
-- Show VLM answer
+- показать VLM-ответ
 
-Narrator line:
+Текст диктора:
 
-`Для изображений GPTHub переключается на vision-модель и анализирует скриншоты, интерфейсы и визуальные артефакты прямо внутри диалога.`
+`Для изображений GPTHub переключается на vision-модель и анализирует скриншоты, интерфейсы и визуальные артефакты прямо внутри чата.`
 
-### `3:10-3:30` Image generation
+### `3:10–3:30` Генерация изображения
 
-- Ask:
+- спросить:
   - `Сгенерируй простую иллюстрацию для обложки презентации про единый AI workspace.`
-- Show returned image in chat
+- показать картинку в чате
 
-Narrator line:
+Текст диктора:
 
 `Если задача требует не анализа, а создания визуала, система уходит в image-generation route и возвращает результат в тот же поток общения.`
 
-### `3:30-4:00` Long-term memory
+### `3:30–4:00` Долгосрочная память
 
-- Ask a follow-up based on a previously remembered preference:
+- задать follow-up на основе заранее сохранённого факта:
   - `Какие ограничения ты должен помнить для нашего демо?`
-- Show recall of saved team preferences or project facts
+- показать recall сохранённых предпочтений или проектных ограничений
 
-Narrator line:
+Текст диктора:
 
-`Долгосрочная память хранит не весь чат целиком, а полезные факты о пользователе и проекте. Благодаря этому система не теряет важные ограничения между сообщениями и сессиями.`
+`Долгосрочная память хранит не весь чат целиком, а полезные факты о пользователе и проекте. Благодаря этому система не забывает важные ограничения между сообщениями и сессиями.`
 
-### `4:00-4:20` Markdown and code
+### `4:00–4:20` Markdown и код
 
-- Ask for a short code block or checklist
-- Show fenced code block and Markdown rendering
+- попросить короткий кодовый блок или структурированный список
+- показать fenced code block и Markdown rendering
 
-Narrator line:
+Текст диктора:
 
-`GPTHub корректно отображает Markdown, списки и код, поэтому его можно использовать не только для поиска ответов, но и для рабочих инженерных сценариев.`
+`GPTHub корректно отображает Markdown, списки и код, поэтому его можно использовать не только для ответов, но и для реальных инженерных сценариев.`
 
-### `4:20-4:30` Extra feature and wrap-up
+### `4:20–4:30` Дополнительная фича и финальный вывод
 
-- Show `Deep Research` or explainable routing as the extra feature
-- End with a concise summary
+- показать `Deep Research` или объяснимую маршрутизацию
+- закончить коротким summary
 
-Narrator line:
+Текст диктора:
 
-`В качестве дополнительной функции мы показываем research-режим и прозрачную маршрутизацию. Уже сейчас GPTHub объединяет ключевые повседневные AI-сценарии в одном интерфейсе и остаётся удобным для реальной командной работы.`
+`В качестве дополнительной функции мы показываем research-режим и прозрачную маршрутизацию. Уже сейчас GPTHub объединяет ключевые AI-сценарии в одном интерфейсе и остаётся удобным для реальной командной работы.`
 
 ## Что говорит диктор
 
-Narration style:
+Стиль озвучки:
 
-- calm
-- technical but not overloaded
-- always tie a feature back to user value
-- avoid saying `мы еще не успели` in the middle of the main demo
+- спокойный
+- технический, но без перегруза
+- каждая фича связывается с пользой для пользователя
+- в основном сценарии не произносить `мы еще не успели`
 
-Narration rules:
+Правила дикторского текста:
 
-- explain what the user is doing
-- explain what the system is choosing
-- explain why this is useful
-- keep each explanation to one sentence when possible
+- сначала объяснить, что делает пользователь
+- затем объяснить, что выбрала система
+- затем за одну фразу показать, зачем это полезно
 
 ## Какие данные подготовить
 
-- `demo_data/hackathon_rules_excerpt.md` or a safe PDF with deadlines
-- one short engineering prompt
-- one interface screenshot
-- one short audio file or a tested voice-input path
-- one safe URL for parsing
-- one memory fact prepared in advance
-- one image-generation prompt
+- `demo_data/hackathon_rules_excerpt.md` или безопасный PDF с дедлайнами
+- один короткий engineering prompt
+- один интерфейсный скриншот
+- один короткий аудиофайл или заранее проверенный voice-input path
+- одну безопасную ссылку для parsing
+- один memory fact, сохранённый заранее
+- один image-generation prompt
 
-All demo data should be:
+Все demo-data должны быть:
 
-- synthetic or non-sensitive
-- reproducible
-- easy to explain in one sentence
+- синтетическими или безопасными
+- воспроизводимыми
+- понятными с первого взгляда
 
 ## Где показать auto/manual mode
 
 ### Auto mode
 
-- use a coding prompt right after a plain text example
-- visibly show that the system selected a different route
-- surface the routing explanation in the UI if available
+- использовать coding prompt сразу после plain text example
+- визуально показать, что выбран другой route
+- если возможно, показать объяснение маршрута в UI
 
 ### Manual mode
 
-- open the model picker
-- select one concrete MWS GPT model
-- run a short prompt to prove the override is real
+- открыть model picker
+- выбрать конкретную модель из `MWS GPT`
+- выполнить короткий запрос, чтобы было видно, что override реальный
 
 ## Где показать память
 
-- save one preference or project constraint before the recording
-- ask a recall question after several unrelated actions
-- keep the memory item short and obvious so the jury notices it immediately
+- заранее сохранить одно предпочтение или проектное ограничение
+- спросить про него после нескольких других действий
+- memory item должен быть коротким и очевидным
 
-Recommended fact:
+Рекомендуемый факт:
 
 - `Наша команда хочет dry run до 13 апреля и предпочитает максимально стабильный MVP без лишних фич.`
 
 ## Где показать файл
 
-- use a rules or policy document
-- ask for:
-  - deadlines
-  - risks
-  - obligations
-- make sure the answer references retrieved file content, not generic advice
+- использовать документ с правилами или политикой
+- спрашивать про:
+  - дедлайны
+  - риски
+  - обязательства
+- ответ должен выглядеть как retrieval по документу, а не как абстрактный совет
 
 ## Где показать voice/audio/image
 
 - voice/audio:
-  - one short spoken or uploaded question
-  - show transcript before the answer if possible
+  - один короткий spoken или uploaded вопрос
+  - по возможности показать transcript до ответа
 - image:
-  - use a screenshot that has a clear issue
-  - ask for diagnosis and next action
+  - использовать скриншот с понятной проблемой
+  - спросить про diagnosis и next action
 - image generation:
-  - use a prompt relevant to the product story, not an unrelated picture
+  - взять prompt, связанный с продуктом, а не случайную картинку
 
 ## Где показать markdown/code
 
-- ask for a compact code snippet or structured checklist
-- prefer a response with:
-  - heading
+- попросить компактный code snippet или структурированный checklist
+- лучше всего, если ответ содержит:
+  - заголовок
   - bullet list
   - fenced code block
 
-Good prompt:
+Хороший prompt:
 
 - `Верни короткий Markdown-план и пример JSON-ответа для /router/chat.`
 
-## Где показать extra feature
+## Где показать дополнительную фичу
 
-Recommended extra feature:
+Рекомендуемая дополнительная фича:
 
 - `Deep Research`
 
-Fallback extra feature:
+Запасная дополнительная фича:
 
-- explainable routing
+- объяснимая маршрутизация
 
-Do not try to show both if it makes the demo slower or unstable.
+Не надо пытаться показать обе дополнительные фичи, если это делает видео медленнее или менее стабильным.
 
 ## Demo acceptance checklist
 
-- [ ] UI is visible and readable
-- [ ] voiceover is clear and without background noise
-- [ ] app launch is shown live
-- [ ] ordinary text chat is shown
-- [ ] auto-routing is shown
-- [ ] manual model selection is shown
-- [ ] file scenario is shown
-- [ ] URL/web scenario is shown
-- [ ] voice or audio scenario is shown
-- [ ] image/VLM scenario is shown
-- [ ] image generation is shown
-- [ ] memory is shown
-- [ ] Markdown and code are shown
-- [ ] extra feature is shown
-- [ ] closing summary is shown
-- [ ] total duration is under `5:00`
+- [ ] UI виден и читается
+- [ ] голос чистый, без сильного фонового шума
+- [ ] запуск приложения показан live
+- [ ] обычный текстовый чат показан
+- [ ] auto-routing показан
+- [ ] ручной выбор модели показан
+- [ ] file-сценарий показан
+- [ ] URL/web-сценарий показан
+- [ ] voice или audio-сценарий показан
+- [ ] image/VLM-сценарий показан
+- [ ] image generation показана
+- [ ] память показана
+- [ ] Markdown и код показаны
+- [ ] дополнительная фича показана
+- [ ] финальный вывод показан
+- [ ] общая длина меньше `5:00`
 
 ## Источники
 
-### Source of truth
+### Источник истины
 
 - [Open WebUI repo](https://github.com/open-webui/open-webui)
 - [Open WebUI Features](https://docs.openwebui.com/features/)
@@ -295,11 +294,11 @@ Do not try to show both if it makes the demo slower or unstable.
 - [Open WebUI Agentic Search](https://docs.openwebui.com/features/chat-conversations/web-search/agentic-search/)
 - [MWS GPT product page](https://mws.ru/services/mws-gpt/)
 - [MWS GPT docs](https://mws.ru/docs/cloud-platform/gpt/)
-- Local file: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
-- Local file: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
-- Local file: `C:\Users\ggdro\Downloads\GPTHub шаблон фич (1).xlsx`
+- Локальный файл: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\GPTHub шаблон фич (1).xlsx`
 
-### Russian onboarding materials
+### Русскоязычные материалы для быстрого онбординга
 
 - [Open WebUI и BotHub на Habr](https://habr.com/ru/companies/bothub/articles/969952/)
 - [10 советов по Open WebUI](https://habr.com/ru/companies/hostkey/articles/843838/)
@@ -307,9 +306,9 @@ Do not try to show both if it makes the demo slower or unstable.
 - [Whisper vs Vosk](https://habr.com/ru/articles/814057/)
 - [Бенчмарк ASR на русском](https://habr.com/ru/articles/938438/)
 
-### Live-confirmed facts
+### Подтверждённые живые факты
 
-- text-only chat works through `MWS GPT`
-- image generation endpoint responds
-- ASR endpoint exists and validates media type
-- the exact VLM image payload still needs final verification
+- обычный текстовый чат через `MWS GPT` работает
+- image generation endpoint отвечает
+- ASR endpoint существует и валидирует media type
+- точный VLM image payload всё ещё требует финальной проверки

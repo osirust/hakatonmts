@@ -1,39 +1,39 @@
-# GPTHub Research Mirror
+# GPTHub: исследовательское зеркало
 
-`osirust/hakatonmts` now serves as a research/showcase mirror for the `GPTHub` track: it keeps the MVP scaffold, the team plan, the architecture package, and the demo script in one place that is easy to review on GitHub.
+`osirust/hakatonmts` сейчас используется как GitHub-зеркало для трека `GPTHub`: здесь лежат MVP-каркас, командный план, архитектурный пакет и сценарий демо в удобном для просмотра виде.
 
-## Navigation
+## Навигация
 
-- [Official GPTHub plan for April 10, 2026](docs/gpthub-official-plan-2026-04-10.md)
-- [Architecture package and Mermaid diagrams](docs/architecture.md)
-- [Demo scenarios and 4:30 video script](docs/demo-scenarios.md)
+- [Официальный план GPTHub на 10 апреля 2026](docs/gpthub-official-plan-2026-04-10.md)
+- [Архитектурный пакет и Mermaid-схемы](docs/architecture.md)
+- [Сценарии демо и точный видеоскрипт на 4:30](docs/demo-scenarios.md)
 
-## What To Study Before April 10
+## Что изучить перед стартом 10 апреля
 
-- `Open WebUI`: core features, Functions, RAG, web search, HTTPS/Nginx
-- `MWS GPT`: product page, quick start, available models, error codes, local PDF docs
+- `Open WebUI`: ключевые возможности, Functions, RAG, web search, HTTPS/Nginx
+- `MWS GPT`: продукт, quick start, список доступных моделей, error codes, локальные PDF
 - `Memory/RAG`: `PostgreSQL + pgvector`, retrieval, citations, chunking
-- `Hosting`: `Linux VM + Docker Compose + HTTPS`, `Vast.ai` only as fallback
-- `Deliverables`: architecture PDF, feature template `.xlsx`, demo video `.mp4`, presentation `.pdf`
+- `Hosting`: `Linux VM + Docker Compose + HTTPS`, `Vast.ai` только как запасной путь
+- `Артефакты`: архитектурная PDF-схема, шаблон фич `.xlsx`, демо-видео `.mp4`, презентация `.pdf`
 
-## Mandatory Feature Status
+## Статус обязательных фич
 
-| Feature | Current state in this mirror |
+| Фича | Текущее состояние в этом зеркале |
 | --- | --- |
-| Text chat | MVP scaffold exists, final runtime fixed on `MWS GPT` |
-| Voice chat | Planned as `voice input + ASR + text response` |
-| Image generation | Planned via `MWS GPT /images/generations` |
-| Audio files + ASR | Planned, requires final multipart verification |
-| Image understanding (VLM) | Planned, requires final image payload verification |
-| Files + Q&A | MVP scaffold exists, target stack fixed |
-| Web search | Planned via `SearXNG` |
-| URL parsing | Planned via backend + `trafilatura` |
-| Long-term memory | MVP scaffold exists, target stack fixed on `PostgreSQL + pgvector` |
-| Auto model selection | MVP scaffold exists, target `GPTHub Auto Pipe` fixed |
-| Manual model selection | Planned through native `Open WebUI` model picker |
-| Markdown and code | Native `Open WebUI` renderer |
+| Текстовый чат | MVP-каркас уже есть, финальный runtime зафиксирован на `MWS GPT` |
+| Голосовой чат | Планируется как `voice input + ASR + text response` |
+| Генерация изображений | Планируется через `MWS GPT /images/generations` |
+| Аудиофайлы + ASR | Запланировано, нужен финальный multipart-check |
+| Изображения (VLM) | Запланировано, нужен финальный image payload check |
+| Файлы и ответы по содержимому | MVP-каркас уже есть, целевой стек зафиксирован |
+| Поиск в интернете | Планируется через `SearXNG` |
+| Веб-парсинг по ссылке | Планируется через backend + `trafilatura` |
+| Долгосрочная память | MVP-каркас уже есть, целевой стек `PostgreSQL + pgvector` |
+| Автовыбор модели | MVP-каркас уже есть, целевая логика `GPTHub Auto Pipe` зафиксирована |
+| Ручной выбор модели | Планируется через native `Open WebUI` model picker |
+| Markdown и код | Используется native renderer `Open WebUI` |
 
-## Quick Start
+## Быстрый запуск MVP
 
 ```bash
 python -m venv .venv
@@ -43,19 +43,19 @@ copy .env.example .env
 uvicorn app.main:app --reload
 ```
 
-Open:
+Открыть:
 
 - `http://127.0.0.1:8000/docs`
 
-Optional local checks:
+Дополнительные локальные проверки:
 
 ```bash
 python scripts/bootstrap_demo.py
 pytest -q
 ```
 
-## Repository Notes
+## Заметки по репозиторию
 
-- Canonical submission repository: `True Tech Arena / GitLab`
-- This GitHub repository is a mirror for research, architecture, demo planning, and MVP context
-- Binary deliverables are intentionally not stored here at this stage: architecture is specified in `Mermaid`, and presentation/video are documented as plans first
+- Канонический репозиторий для сдачи: `True Tech Arena / GitLab`
+- Этот GitHub-репозиторий нужен как зеркало для research, архитектуры, demo-planning и MVP-контекста
+- Бинарные артефакты на этом этапе здесь не хранятся: архитектура описана через `Mermaid`, а презентация и видео пока существуют как планы

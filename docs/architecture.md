@@ -1,24 +1,24 @@
-# GPTHub Architecture Package
+# GPTHub: архитектурный пакет
 
-Navigation: [README](../README.md) | [Official plan](gpthub-official-plan-2026-04-10.md) | [Demo scenarios](demo-scenarios.md)
+Навигация: [README](../README.md) | [Официальный план](gpthub-official-plan-2026-04-10.md) | [Сценарии демо](demo-scenarios.md)
 
-This document is the architecture specification for the `GPTHub` research mirror. It is written for GitHub first, with diagrams stored as `Mermaid`. The same content is intended to be transferred later into `Figma` for the final submission PDF.
+Этот документ фиксирует архитектуру `GPTHub` для GitHub-зеркала. Схемы хранятся здесь в виде `Mermaid` и позже без изменения логики переносятся в `Figma` для экспортируемой PDF-схемы на сдачу.
 
 ## Краткая архитектурная схема
 
-GPTHub is a single chat workspace built on `Open WebUI`. The UI stays familiar and lightweight, while a dedicated `FastAPI` backend handles routing, memory, files, URLs, search, and explainability. All model requests go through `MWS GPT`.
+GPTHub — это единый чатовый workspace на базе `Open WebUI`. Пользователь работает в одном окне, а отдельный `FastAPI` backend берёт на себя routing, memory, files, URLs, search и explainability. Все модельные вызовы идут через `MWS GPT`.
 
-### High-level architecture
+### Верхнеуровневая схема
 
 ```mermaid
 flowchart LR
-    U["User"] -->|"text / voice / audio / image / file / url"| OW["Open WebUI"]
-    OW -->|"Auto mode"| AUTO["GPTHub Auto Pipe"]
-    OW -->|"Manual mode"| PICKER["Manual model picker"]
+    U["Пользователь"] -->|"текст / голос / аудио / изображение / файл / ссылка"| OW["Open WebUI"]
+    OW -->|"Авто-режим"| AUTO["GPTHub Auto Pipe"]
+    OW -->|"Ручной режим"| PICKER["Ручной выбор модели"]
 
     AUTO --> API["FastAPI router"]
     API --> MEM["PostgreSQL + pgvector"]
-    API --> ING["File/URL ingestion"]
+    API --> ING["Ingestion файлов и ссылок"]
     API --> SEARCH["SearXNG"]
     API --> MWS["MWS GPT API"]
 
@@ -26,23 +26,23 @@ flowchart LR
 
     MWS -->|"LLM / coder / VLM / ASR / image / embeddings"| API
     API --> OW
-    OW --> TRACE["Routing badge + citations + memory trace"]
+    OW --> TRACE["Бейдж маршрута + citations + memory trace"]
 ```
 
-## User Flow
+## Пользовательский путь
 
-The product must feel like one chat, not a collection of separate tools. The user enters any input type in the same interface, and the system determines the correct processing route.
+Продукт должен ощущаться как один чат, а не как набор отдельных экранов. Пользователь вводит любой тип данных в одном месте, а система сама определяет нужный путь обработки.
 
 ```mermaid
 flowchart LR
-    A["User input"] --> B{"Input type"}
-    B -->|"text"| C["Intent detection"]
-    B -->|"voice / audio"| D["ASR route"]
-    B -->|"image"| E["VLM route"]
-    B -->|"file"| F["File ingestion"]
-    B -->|"url"| G["URL fetch + extraction"]
+    A["Вход пользователя"] --> B{"Тип входа"}
+    B -->|"текст"| C["Определение intent"]
+    B -->|"голос / аудио"| D["ASR route"]
+    B -->|"изображение"| E["VLM route"]
+    B -->|"файл"| F["Ingestion файла"]
+    B -->|"ссылка"| G["Загрузка URL + extraction"]
 
-    C --> H{"Task intent"}
+    C --> H{"Тип задачи"}
     D --> H
     E --> H
     F --> I["Retrieval context"]
@@ -59,20 +59,20 @@ flowchart LR
     L --> N
     M --> N
 
-    N --> O["One unified chat response"]
+    N --> O["Ответ в едином чате"]
 ```
 
 ## Контур сервисов
 
-### Core services
+### Основные сервисы
 
-- `Open WebUI`: chat interface, file/image/audio entry points, manual model picker, markdown renderer
+- `Open WebUI`: чатовый интерфейс, точки входа для файла, изображения и аудио, ручной выбор модели, markdown renderer
 - `FastAPI router`: intent detection, tool dispatch, search, URL parsing, memory orchestration
-- `PostgreSQL + pgvector`: long-term facts, chunk metadata, retrieval index
-- `SearXNG`: search backend without a paid web search dependency
-- `MWS GPT API`: all model-backed capabilities
+- `PostgreSQL + pgvector`: долгосрочные факты, chunk metadata, retrieval index
+- `SearXNG`: web search backend без платной внешней зависимости
+- `MWS GPT API`: все модельные возможности
 
-### Target public interfaces
+### Целевые публичные интерфейсы
 
 - `POST /router/chat`
 - `POST /memory/extract`
@@ -84,7 +84,7 @@ flowchart LR
 - `POST /images/generate`
 - `GET /healthz`
 
-### Agreed types
+### Согласованные типы
 
 - `RouteDecision`
 - `MemoryFact`
@@ -94,19 +94,19 @@ flowchart LR
 
 ## Используемые модели
 
-The routing layer is the product core. It decides which model or tool should answer, and later exposes this choice back to the user through explainable routing.
+Routing layer — это ядро продукта. Она выбирает, какая модель или какой инструмент должен отвечать, и затем показывает этот выбор пользователю через объяснимую маршрутизацию.
 
 ```mermaid
 flowchart LR
-    T["Plain text task"] --> GT["General LLM"]
-    C["Coding task"] --> CODE["Coder model"]
-    I["Image input"] --> VLM["Vision-language model"]
-    A["Voice or audio"] --> ASR["ASR model"]
-    D["'Generate an image' intent"] --> IMG["Image generation model"]
-    R["File / URL / web task"] --> RET["Retrieval + response model"]
+    T["Обычный текстовый запрос"] --> GT["General LLM"]
+    C["Задача на код"] --> CODE["Coder model"]
+    I["Входное изображение"] --> VLM["Vision-language model"]
+    A["Голос или аудио"] --> ASR["ASR model"]
+    D["Интент 'сгенерируй изображение'"] --> IMG["Image generation model"]
+    R["Задача по файлу / ссылке / вебу"] --> RET["Retrieval + response model"]
 ```
 
-### Live-confirmed MWS GPT modality groups
+### Подтверждённые группы моделей MWS GPT
 
 - text/general:
   - `qwen2.5-72b-instruct`
@@ -131,12 +131,12 @@ flowchart LR
   - `qwen-image`
   - `qwen-image-lightning`
 
-### Open spikes that still matter
+### Какие spikes ещё нужно закрыть
 
-- exact VLM image payload format
-- exact audio multipart request format
-- image generation parameters and latency profile
-- function-calling support quality for tool dispatch
+- точный VLM image payload
+- точный audio multipart request
+- параметры и latency image generation
+- качество function calling для tools
 
 ## Внешние зависимости
 
@@ -147,35 +147,35 @@ flowchart LR
 - `SearXNG`
 - `trafilatura`
 - `Docker Compose`
-- `HTTPS` termination layer
+- `HTTPS` termination
 
-Optional, not on the core path:
+Опционально, но не на core path:
 
-- `Vast.ai` or a GPU VM for fallback local multimodal inference
-- `Figma` for architecture PDF export
-- `Canva` for presentation assembly
-- `Hugging Face` for model card references only
+- `Vast.ai` или GPU VM для fallback local inference
+- `Figma` для экспортируемой архитектурной PDF-схемы
+- `Canva` для презентации
+- `Hugging Face` только для model cards
 
 ## Почему выбран именно такой стек
 
-- `Open WebUI` gives a ready-made chat UX and native model picker
-- `FastAPI` keeps tool logic, routing, and retrieval explicit and easy to test
-- `MWS GPT` satisfies the competition requirement for model calls
-- `PostgreSQL + pgvector` keeps memory and file retrieval in one stack
-- `SearXNG` avoids introducing a paid external search dependency
-- `trafilatura` is enough for clean URL extraction in the MVP
+- `Open WebUI` даёт готовый chat UX и native model picker
+- `FastAPI` делает routing, tools и retrieval прозрачными и тестируемыми
+- `MWS GPT` закрывает требование трека по модельным вызовам
+- `PostgreSQL + pgvector` позволяют держать memory и file-retrieval в одном стеке
+- `SearXNG` позволяет не зависеть от платного web search API
+- `trafilatura` достаточно лёгкая и практичная для MVP URL parsing
 
 ## Почему training не нужен
 
-This architecture assumes **no fine-tuning** and **no LoRA** on the core path.
+На core path мы явно фиксируем **no fine-tuning** и **no LoRA**.
 
-Reasons:
+Причины:
 
-- the required modalities are already available through `MWS GPT`
-- the track scores end-to-end product value, not custom model training
-- the biggest risks are routing, retrieval quality, and UX reliability
+- обязательные модальности уже доступны через `MWS GPT`
+- трек оценивает end-to-end продукт, а не training pipeline
+- главный риск здесь — routing, retrieval quality и UX stability
 
-What we still tune:
+Что всё равно тюним:
 
 - prompts
 - routing rules
@@ -183,47 +183,47 @@ What we still tune:
 - chunking strategy
 - fallback behavior
 
-## Primary Deployment Path
+## Основной путь деплоя
 
 - `1 Linux VM`
 - `8 vCPU`
-- `16-32 GB RAM`
+- `16–32 GB RAM`
 - `100 GB SSD`
 - `Docker Compose`
 - `HTTPS`
 
-This is the default path because `MWS GPT` handles the expensive inference work.
+Это дефолтный путь, потому что тяжёлый inference остаётся на стороне `MWS GPT`.
 
-## Fallback With Rented GPU
+## Запасной путь с арендованной GPU
 
-Fallback GPU hosting is relevant only if:
+GPU-hosting имеет смысл только если:
 
-- a mandatory `MWS GPT` multimodal endpoint is unstable
-- a backup local inference path is required for the demo
-- the team deliberately wants a local VLM / ASR / image-generation safety net
+- один из обязательных `MWS GPT` endpoint'ов нестабилен
+- нужен backup local inference path для демо
+- команда сознательно строит резервный VLM / ASR / image-gen контур
 
-Recommended fallback classes:
+Практичные fallback-классы:
 
 - `RTX 4090 / 5090`
 - `A40 / L40 / L40S`
-- `A100 80GB` only if the team intentionally goes beyond MVP
+- `A100 80GB` только если команда выходит далеко за рамки MVP
 
-## Why We Avoid Local Training for MVP
+## Почему мы избегаем локального обучения в MVP
 
-- it does not improve the score as much as a stable, coherent demo
-- it introduces infra and time risk
-- it can easily steal focus from memory, routing, and UX
-- the team already has a viable model stack through `MWS GPT`
+- это даёт меньше очков, чем стабильное и цельное демо
+- это добавляет риск по времени и infra
+- это отвлекает команду от memory, routing и UX
+- у нас уже есть жизнеспособный модельный стек через `MWS GPT`
 
-## What Goes Into the Submission PDF
+## Что войдёт в PDF для сдачи
 
-The final architecture PDF exported from `Figma` must visually match this document and include:
+Финальная PDF-схема, экспортированная из `Figma`, должна визуально повторять этот документ и включать:
 
-- one high-level architecture diagram
-- one user flow diagram
-- one short model routing legend
-- one deployment contour
-- labels for:
+- одну верхнеуровневую архитектурную схему
+- одну схему пользовательского пути
+- одну компактную легенду по model routing
+- один deployment contour
+- подписи для:
   - text
   - code
   - VLM
@@ -234,22 +234,22 @@ The final architecture PDF exported from `Figma` must visually match this docume
   - search
   - URL parsing
 
-## Deliverables Flow
+## Связь артефактов
 
-This GitHub package is the planning source for all submission artifacts.
+Этот GitHub-пакет — текстовый источник правды для всех submission-артефактов.
 
 ```mermaid
 flowchart LR
-    PLAN["Official plan doc"] --> APDF["Architecture PDF"]
-    PLAN --> XLSX["Feature template .xlsx"]
-    DEMO["Demo scenarios doc"] --> MP4["Demo video .mp4"]
-    PLAN --> DECK["Presentation outline"]
-    DECK --> PDF["Presentation .pdf"]
+    PLAN["Официальный план"] --> APDF["Архитектурная PDF-схема"]
+    PLAN --> XLSX["Шаблон фич .xlsx"]
+    DEMO["Документ со сценариями демо"] --> MP4["Демо-видео .mp4"]
+    PLAN --> DECK["Outline презентации"]
+    DECK --> PDF["Презентация .pdf"]
 ```
 
 ## Источники
 
-### Source of truth
+### Источник истины
 
 - [Open WebUI repo](https://github.com/open-webui/open-webui)
 - [Open WebUI Features](https://docs.openwebui.com/features/)
@@ -262,10 +262,10 @@ flowchart LR
 - [MWS GPT quick start](https://mws.ru/docs/cloud-platform/gpt/general/quickstart-gpt.html)
 - [MWS GPT available models](https://mws.ru/docs/cloud-platform/gpt/general/gpt-models.html)
 - [MWS GPT error codes](https://mws.ru/docs/cloud-platform/gpt/general/error-codes.html)
-- Local file: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
-- Local file: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
 
-### Russian onboarding materials
+### Русскоязычные материалы для быстрого онбординга
 
 - [Open WebUI и BotHub на Habr](https://habr.com/ru/companies/bothub/articles/969952/)
 - [10 советов по Open WebUI](https://habr.com/ru/companies/hostkey/articles/843838/)
@@ -274,10 +274,10 @@ flowchart LR
 - [Мультитенантная платформа AI-агентов с pgvector](https://habr.com/ru/articles/984638/)
 - [Docker Compose + Nginx + SSL паттерн на VPS](https://habr.com/ru/sandbox/219682/)
 
-### Live-confirmed facts
+### Подтверждённые живые факты
 
-- live model listing exposed text, code, embeddings, vision, ASR, and image-generation groups
-- image generation endpoint responded
-- ASR endpoint exists and validates media type
-- text-only chat responded
-- VLM image payload still needs a dedicated spike
+- live model listing показал группы text, code, embeddings, vision, ASR и image generation
+- image generation endpoint отвечает
+- ASR endpoint существует и валидирует media type
+- обычный текстовый чат отвечает
+- точный VLM image payload всё ещё требует отдельного spike

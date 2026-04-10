@@ -1,115 +1,116 @@
-# GPTHub: Official Team Plan for April 10, 2026
+# GPTHub: официальный план команды на 10 апреля 2026
 
-Navigation: [README](../README.md) | [Architecture package](architecture.md) | [Demo scenarios](demo-scenarios.md)
+Навигация: [README](../README.md) | [Архитектурный пакет](architecture.md) | [Сценарии демо](demo-scenarios.md)
 
-This document is the main technical and organizational source of truth for the `GPTHub` track. It translates the official task, the feature template, the MWS GPT materials, and the live API checks into one actionable plan for a 5-person team.
+Этот документ — главный организационно-технический источник правды для трека `GPTHub`. Он собирает в одном месте официальное условие, шаблон фич, материалы `MWS GPT`, live-проверки API и практический план работы команды из 5 человек.
 
 ## Официальные требования GPTHub
 
 ### Что требует трек
 
-- One AI workspace in a single chat interface
-- Text, voice, audio, image, file, and web scenarios in one product flow
-- Automatic model/tool selection with a manual override
-- Long-term memory that improves the conversation over time
-- `Open WebUI` or its fork as the UI base
-- `Python` and/or `JavaScript/TypeScript` for the implementation
-- Model requests routed through `MWS GPT`
+- единое AI-пространство в одном чате
+- текстовые, голосовые, аудио-, image-, file- и web-сценарии в одном пользовательском потоке
+- автоматический выбор модели или инструмента с ручным override
+- долгосрочная память, которая реально помогает диалогу
+- `Open WebUI` или его форк как основа интерфейса
+- `Python` и/или `JavaScript/TypeScript` как обязательный стек доработки
+- запросы к моделям через `MWS GPT`
 
 ### Что нужно сдать
 
-- Source code repository with a clear launch guide
-- Preferably `Docker` or `docker-compose`
-- One-line startup for the whole solution
-- Architecture scheme with user flow, models, and external dependencies
-- Completed `GPTHub` feature template `.xlsx`
-- Demo video `.mp4`
-- Project presentation `.pdf`
+- репозиторий с исходным кодом
+- понятную инструкцию по запуску
+- желательно `Docker` или `docker-compose`
+- однострочный запуск всего решения
+- краткую архитектурную схему с user flow, моделями и внешними зависимостями
+- заполненный шаблон `GPTHub` по обязательным и дополнительным фичам
+- демо-видео `.mp4`
+- презентацию `.pdf`
 
 ### Что оценивают
 
-- `0-50`: completeness of functionality
-- `0-25`: automation quality and memory
-- `0-25`: UX/UI and a coherent product flow
+- `0–50`: полнота функциональности
+- `0–25`: качество автоматизации и памяти
+- `0–25`: UX/UI и цельность пользовательского сценария
 
-Practical reading of the rubric:
+Практический вывод:
 
-- a pile of disconnected screens loses points
-- memory must be useful, not decorative
-- routing must be explainable and stable
-- multimodality has to look like one product, not like separate demos
+- набор разрозненных экранов теряет баллы
+- память должна быть полезной, а не формальной
+- маршрутизация должна быть понятной и устойчивой
+- мультимодальность должна выглядеть как один продукт, а не как серия несвязанных фокусов
 
 ## Что мы делаем
 
 ### Зафиксированные решения
 
 - UI: `Open WebUI`
-- model runtime: `MWS GPT`
+- основной runtime моделей: `MWS GPT`
 - orchestration backend: `FastAPI`
-- memory and retrieval: `PostgreSQL + pgvector`
+- memory и retrieval: `PostgreSQL + pgvector`
 - web search: `SearXNG`
 - URL ingestion: `trafilatura`
 - deployment target: `1 Linux VM + Docker Compose + HTTPS`
-- extra feature `13`: `Deep Research`
-- extra feature `15`: explainable routing badge
-- extra feature `14`: presentation generation only after all mandatory features are green
+- дополнительная фича `13`: `Deep Research`
+- дополнительная фича `15`: бейдж объяснимой маршрутизации
+- дополнительная фича `14`: генерация презентаций только после зелёных обязательных фич
 
 ## Почему GPTHub без обучения
 
-This track is an orchestration and product-integration challenge, not a model-training challenge.
+Этот трек — задача на orchestration, routing, memory и product UX, а не на обучение собственных моделей.
 
-We do **not** plan:
+Что мы **не** делаем:
 
 - full fine-tuning
 - LoRA
-- our own inference cluster for the core path
+- свой inference-кластер для основного пути
 
-We do plan:
+Что мы делаем:
 
 - model selection
 - routing rules
 - prompt tuning
 - retrieval tuning
-- latency and fallback checks
+- latency checks
+- fallback strategy
 
-Reason:
+Почему это решение фиксируем сразу:
 
-- live checks already confirmed `text`, `code`, `embeddings`, `vision`, `ASR`, and `image generation` availability through `MWS GPT`
-- the scoring rubric rewards working scenarios, memory, and UX much more than model training
+- live-проверки уже показали доступность `text`, `code`, `embeddings`, `vision`, `ASR` и `image generation` через `MWS GPT`
+- критерии сильнее награждают работающий продукт, память и UX, чем training pipeline
 
 ## Что делает Open WebUI, а что делает наш backend
 
 ### Open WebUI
 
-- main chat interface
-- manual model picker
-- file, image, and voice entry points
-- markdown and code rendering
-- `GPTHub Auto` as a Pipe/Function-like model entry
+- основной чатовый интерфейс
+- ручной выбор модели
+- входные точки для file / image / voice
+- отображение Markdown и кода
+- entry point для `GPTHub Auto`
 
-### Our backend
+### Наш backend
 
-- routing and intent detection
-- file ingestion and chunking
-- URL fetch and extraction
+- routing и intent detection
+- ingest файлов и ссылок
+- извлечение и поиск по памяти
 - search adapter
-- memory extraction and retrieval
-- citations, routing logs, and explainability
+- citations
+- explainability
+- glue-код между UI, retrieval и `MWS GPT`
 
-### MWS GPT
+### Что именно даёт MWS GPT
 
 - general LLM
-- coding model
+- coder model
 - VLM
 - embeddings
 - ASR
 - image generation
 
-## Что именно даёт MWS GPT
-
 ## Какие модальности реально доступны через MWS GPT
 
-`GET /v1/models` exposed model groups including:
+По live-проверке `GET /v1/models` на `10 апреля 2026` видны группы моделей:
 
 - text/general:
   - `qwen2.5-72b-instruct`
@@ -136,138 +137,135 @@ Reason:
 
 ### Что ещё требует spike
 
-- exact image payload shape for VLM input
-- exact multipart format for `/v1/audio/transcriptions`
-- stable parameters and latency for `/v1/images/generations`
-- final function-calling compatibility for search and URL tools
+- точный image payload для VLM
+- точный multipart-формат для `/v1/audio/transcriptions`
+- параметры и latency для `/v1/images/generations`
+- качество function calling или его безопасный backend-fallback
 
 ## Какие инструменты внешние, а какие модельные
 
-### Model-based
+### Модельные
 
-- text responses
-- code generation
-- image understanding
-- audio transcription
-- image generation
+- текстовые ответы
+- кодогенерация
+- анализ изображений
+- распознавание аудио
+- генерация изображений
 - embeddings
 
-### External tools
+### Внешние инструменты
 
-- web search via `SearXNG`
-- URL extraction via backend + `trafilatura`
-- memory store and retrieval via `PostgreSQL + pgvector`
-- file parsing and chunk storage
+- web search через `SearXNG`
+- URL extraction через backend + `trafilatura`
+- память и retrieval через `PostgreSQL + pgvector`
+- file parsing и хранение chunk metadata
 
-This separation matters because the task says requests to models must go through `MWS GPT`, but it does not require search, parsing, or storage to be model-native.
+Это важно, потому что модели обязаны идти через `MWS GPT`, но search, parsing и storage не обязаны быть модельными сервисами.
 
 ## Какой хостинг нужен
 
-### Primary deployment path
+### Основной путь деплоя
 
 - `1 Linux VM`
 - `8 vCPU`
-- `16-32 GB RAM`
+- `16–32 GB RAM`
 - `100 GB SSD`
 - `Docker Compose`
 - `HTTPS`
 
-Why this is enough:
+Почему этого достаточно:
 
-- inference goes through `MWS GPT`
-- `Open WebUI`, `FastAPI`, `PostgreSQL`, and `SearXNG` do not require GPU
-- microphone access and a stable demo need HTTPS more than they need local inference
+- inference идёт через `MWS GPT`
+- `Open WebUI`, `FastAPI`, `PostgreSQL` и `SearXNG` не требуют GPU
+- для микрофона и стабильного демо важнее `HTTPS`, чем локальная видеокарта
 
 ## Когда нужен Vast.ai, а когда не нужен
 
-Use `Vast.ai` or a GPU VM only if:
+Используем `Vast.ai` или GPU VM только если:
 
-- a mandatory multimodal endpoint in `MWS GPT` turns out unstable
-- a local fallback is needed for `VLM`, `ASR`, or image generation
-- we deliberately want a backup demo contour with local models
+- один из обязательных мультимодальных endpoint'ов `MWS GPT` оказывается нестабилен
+- нужен локальный fallback для `VLM`, `ASR` или image generation
+- команда сознательно хочет держать backup demo contour на локальной модели
 
-### When Vast.ai is not needed
-
-- when all mandatory model calls are served by `MWS GPT`
-- when the main risk is UX and orchestration, not inference capacity
+`Vast.ai` не нужен как базовый путь, если все обязательные модельные вызовы уже закрыты `MWS GPT`.
 
 ## Что надо проверить в день старта
 
-- `GET /v1/models` and a categorized live model list
-- text chat success on the chosen general model
-- exact VLM request payload
-- exact ASR multipart request
-- image generation endpoint behavior
-- function-calling support or tool-calling fallback
-- `Open WebUI` model picker + custom auto route concept
-- `GitLab True Tech Arena` push/pull access
+- `GET /v1/models` и итоговый список моделей по типам
+- успешный text chat на выбранной general-модели
+- точный payload для VLM
+- точный multipart для ASR
+- поведение image generation endpoint
+- поддержку function calling или его fallback в backend
+- работу `Open WebUI` model picker
+- доступ в `GitLab True Tech Arena` без блокеров на push/pull
 
 ## Что входит в MVP
 
-### Mandatory path
+### Обязательный путь
 
-| # | Feature | Planned implementation |
+| № | Фича | Как реализуем |
 | --- | --- | --- |
-| 1 | Text chat | `Open WebUI` + `MWS GPT /chat/completions` |
-| 2 | Voice chat | voice input -> `MWS GPT ASR` -> text answer |
-| 3 | Image generation | backend action -> `MWS GPT /images/generations` |
-| 4 | Audio files + ASR | file upload -> normalize -> `Whisper` via `MWS GPT` |
-| 5 | Images (VLM) | image upload -> VLM route through `MWS GPT` |
-| 6 | Files + answers | parse -> chunk -> embed -> retrieve -> answer with citations |
-| 7 | Internet search | `SearXNG` + backend search tool |
-| 8 | URL parsing | auto-detect URL -> fetch -> extract -> answer |
-| 9 | Long-term memory | facts/preferences/project notes in `PostgreSQL + pgvector` |
-| 10 | Auto model selection | `GPTHub Auto` router with clear rules and fallback |
-| 11 | Manual model selection | native `Open WebUI` model picker |
-| 12 | Markdown and code | native `Open WebUI` renderer |
+| 1 | Текстовый чат | `Open WebUI` + `MWS GPT /chat/completions` |
+| 2 | Голосовой чат | voice input -> `MWS GPT ASR` -> text answer |
+| 3 | Генерация изображений | backend action -> `MWS GPT /images/generations` |
+| 4 | Аудиофайлы + ASR | upload -> normalize -> `Whisper` через `MWS GPT` |
+| 5 | Изображения (VLM) | image upload -> VLM route через `MWS GPT` |
+| 6 | Файлы и ответы по содержимому | parse -> chunk -> embed -> retrieve -> answer with citations |
+| 7 | Поиск в интернете | `SearXNG` + backend search tool |
+| 8 | Веб-парсинг по ссылке | auto-detect URL -> fetch -> extract -> answer |
+| 9 | Долгосрочная память | facts/preferences/project notes в `PostgreSQL + pgvector` |
+| 10 | Автовыбор модели | `GPTHub Auto` router с понятными правилами и fallback |
+| 11 | Ручной выбор модели | native `Open WebUI` model picker |
+| 12 | Markdown и код | native renderer `Open WebUI` |
 
 ## Что можно оставить на бонус
 
 - `13. Deep Research`:
   - multi-search
   - multi-URL synthesis
-  - citation-based answer
+  - citations
 - `15. Explainable routing`:
-  - badge or trace showing why a route was selected
-- `14. Presentation generation`:
-  - only after the whole mandatory path is stable
+  - badge или trace, почему выбран этот route
+- `14. Генерация презентаций`:
+  - только после полной стабилизации обязательного пути
 
 ## Что исследовать сегодня на созвоне
 
-### Source of truth first
+### Сначала источник истины
 
-- `Open WebUI` features, functions, RAG, search, and HTTPS docs
-- `MWS GPT` product page, docs, quick start, available models, and local PDFs
-- the official `GPTHub` feature template
+- `Open WebUI`: features, functions, RAG, search, HTTPS
+- `MWS GPT`: product page, docs, quick start, список моделей, локальные PDF
+- официальный `GPTHub` шаблон фич
 
-### Team onboarding second
+### Потом быстрый онбординг команды
 
-- Russian explainers on `Open WebUI`
-- Russian explainers on `pgvector`
-- Russian explainers on `Whisper`
-- Russian explainers on `Docker Compose + HTTPS`
+- русскоязычные материалы по `Open WebUI`
+- русскоязычные материалы по `pgvector`
+- русскоязычные материалы по `Whisper`
+- русскоязычные материалы по `Docker Compose + HTTPS`
 
-### Specific questions to close
+### Конкретные вопросы, которые надо закрыть
 
-- which exact general model is default for latency vs quality
-- whether function calling is reliable enough or if tool dispatch stays in the backend
-- what format of memory facts is both simple and useful
-- what to show in the 4:30 demo without overloading it
+- какая general-model будет дефолтной по latency/quality
+- достаточно ли надёжен function calling, или tools остаются чисто backend-managed
+- какой формат memory facts самый простой и полезный
+- что именно показываем в видео на 4:30, чтобы не перегрузить сюжет
 
 ## План старта 10 апреля по времени
 
-- `12:00-12:30` Compare the final official task text with this plan and fix only mandatory mismatches
-- `12:30-13:30` Run live `MWS GPT` probes and document what works
-- `13:30-14:15` Freeze architecture and user flow
-- `14:15-15:00` Assign ownership across 5 people and fix GitLab auth
-- `15:00-18:00` Raise the skeleton in the working repo:
+- `12:00–12:30` Сверить финальный текст задачи с этим планом и поправить только обязательные расхождения
+- `12:30–13:30` Прогнать live-проверки `MWS GPT` и зафиксировать, что реально работает
+- `13:30–14:15` Заморозить архитектуру и user flow
+- `14:15–15:00` Раздать зоны ответственности по 5 людям и закрыть GitLab auth
+- `15:00–18:00` Поднять skeleton в рабочем репо:
   - `Open WebUI`
   - backend
   - `PostgreSQL`
   - `SearXNG`
   - healthcheck
-- `18:00-end of day` Build the first end-to-end scenario:
-  - text chat
+- `18:00–конец дня` Собрать первый end-to-end сценарий:
+  - текстовый чат
   - auto route
   - manual route
   - file upload
@@ -275,88 +273,88 @@ Use `Vast.ai` or a GPU VM only if:
 
 ## Роли на 5 человек
 
-- `Person 1 - PM / architect`:
+- `Человек 1 — PM / архитектор`:
   - scope freeze
-  - feature template ownership
-  - architecture scheme
-  - pitch narrative
-- `Person 2 - Open WebUI / frontend`:
+  - владение шаблоном фич
+  - архитектурная схема
+  - narrative для питча
+- `Человек 2 — Open WebUI / frontend`:
   - model picker
   - auto/manual UX
   - upload UX
-  - routing badge
-  - citations and memory UI
-- `Person 3 - backend / data`:
+  - бейдж маршрутизации
+  - citations и memory UI
+- `Человек 3 — backend / data`:
   - `FastAPI`
-  - file and URL ingestion
+  - file и URL ingestion
   - search integration
   - `PostgreSQL + pgvector`
-- `Person 4 - AI / LLM`:
-  - `MWS GPT` client
+- `Человек 4 — AI / LLM`:
+  - клиент `MWS GPT`
   - routing rules
   - prompts
   - ASR / VLM / image generation
   - eval prompts
-- `Person 5 - DevOps / QA / demo`:
+- `Человек 5 — DevOps / QA / demo`:
   - `Docker Compose`
   - `HTTPS`
-  - domain and envs
+  - домен и envs
   - smoke tests
-  - demo recording
-  - final packaging
+  - запись демо
+  - упаковка финальных артефактов
 
 ## Какие риски снимаем в первый день
 
-- `GitLab access blocker`: set SSH key or PAT/password for HTTPS immediately
-- `MWS multimodal ambiguity`: run real payload tests before building UX around them
-- `over-scoping`: lock mandatory features before touching bonus work
-- `demo instability`: build the first end-to-end story before polishing
-- `false training path`: explicitly ban fine-tuning and LoRA from the MVP critical path
+- `GitLab access blocker`: сразу настраиваем SSH key или PAT/password for HTTPS
+- `MWS multimodal ambiguity`: проверяем реальные payload'ы до построения UX
+- `over-scoping`: фиксируем обязательные фичи до бонусов
+- `demo instability`: сначала делаем первый end-to-end flow, потом polish
+- `false training path`: сразу запрещаем fine-tuning и LoRA на critical path
 
 ## Как будем заполнять GPTHub шаблон фич
 
-### Rules
+### Правила
 
-- mark only what can be shown in the demo
-- in `Как и через что работает`, write:
-  - endpoint or service
-  - model
-  - where it appears in the UI
+- отмечаем только то, что реально можно показать в демо
+- в колонке `Как и через что работает` всегда пишем:
+  - endpoint или service
+  - модель
+  - где это видно в UI
 
-### Example style for the entries
+### Пример стиля заполнения
 
-- `Text chat`: `Open WebUI + MWS GPT /v1/chat/completions, default general model, one shared chat window`
-- `Files and answers`: `upload -> backend parser -> chunking -> embeddings via MWS GPT -> retrieval -> answer with citations`
-- `Auto model selection`: `GPTHub Auto backend router selects general/code/vision/asr/image route and returns explainable trace`
+- `Текстовый чат`: `Open WebUI + MWS GPT /v1/chat/completions, дефолтная general-model, один общий чат`
+- `Файлы и ответы`: `upload -> backend parser -> chunking -> embeddings через MWS GPT -> retrieval -> ответ с citations`
+- `Автовыбор модели`: `GPTHub Auto backend router выбирает general/code/vision/asr/image route и возвращает объяснимый trace`
 
-By the evening of `April 10, 2026`, the team should already have draft text for rows `1-12`.
+К вечеру `10 апреля 2026` команда уже должна иметь черновые формулировки для строк `1–12`.
 
 ## Скелет презентации на 10–12 слайдов
 
-1. Problem: fragmented AI workflows
-2. Why current tools fail in daily work
-3. GPTHub solution and JTBD
+1. Проблема: фрагментированные AI-workflows
+2. Почему текущие инструменты неудобны в ежедневной работе
+3. Решение GPTHub и JTBD
 4. End-to-end user flow
-5. Architecture
-6. Model map in `MWS GPT`
-7. Mandatory features
-8. Memory and routing quality
+5. Архитектура
+6. Карта моделей `MWS GPT`
+7. Обязательные фичи
+8. Память и качество routing
 9. Demo scenarios
-10. Deployment and launch
-11. Business value / why this matters
-12. Roadmap and next steps
+10. Deployment and run
+11. Бизнес-ценность / зачем это реально нужно
+12. Дальнейшее развитие
 
 ## Как используем GitHub, Figma, Canva и Hugging Face
 
-- `GitHub`: research/showcase mirror, readable Markdown, Mermaid, and linked sources
-- `GitLab True Tech Arena`: canonical submission repository
-- `Figma`: transfer the architecture diagrams from Mermaid into the final exportable PDF without inventing a different architecture
-- `Canva`: build the presentation only after the slide outline is fixed in this document
-- `Hugging Face`: use model cards and secondary model context only, never as the runtime recommendation for this track
+- `GitHub`: зеркало research/showcase пакета, Markdown, Mermaid и ссылки на источники
+- `GitLab True Tech Arena`: канонический submission repository
+- `Figma`: перенос архитектурных схем из Mermaid в финальную PDF-схему без изменения логики
+- `Canva`: сборка презентации только после фиксации slide outline в этом документе
+- `Hugging Face`: model cards и вторичный контекст по моделям, но не runtime-рекомендация для этого трека
 
 ## Согласованные интерфейсы
 
-These are the target public interfaces for the canonical implementation repo:
+Это целевые публичные интерфейсы для канонического implementation repo:
 
 - `POST /router/chat`
 - `POST /memory/extract`
@@ -368,7 +366,7 @@ These are the target public interfaces for the canonical implementation repo:
 - `POST /images/generate`
 - `GET /healthz`
 
-Agreed types:
+Согласованные типы:
 
 - `RouteDecision`
 - `MemoryFact`
@@ -378,7 +376,7 @@ Agreed types:
 
 ## Источники
 
-### Source of truth
+### Источник истины
 
 - [Open WebUI repo](https://github.com/open-webui/open-webui)
 - [Open WebUI Features](https://docs.openwebui.com/features/)
@@ -391,11 +389,11 @@ Agreed types:
 - [MWS GPT quick start](https://mws.ru/docs/cloud-platform/gpt/general/quickstart-gpt.html)
 - [MWS GPT available models](https://mws.ru/docs/cloud-platform/gpt/general/gpt-models.html)
 - [MWS GPT error codes](https://mws.ru/docs/cloud-platform/gpt/general/error-codes.html)
-- Local file: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
-- Local file: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
-- Local file: `C:\Users\ggdro\Downloads\GPTHub шаблон фич (1).xlsx`
+- Локальный файл: `C:\Users\ggdro\Downloads\API Документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\Расширенная документация MWS GPT.pdf`
+- Локальный файл: `C:\Users\ggdro\Downloads\GPTHub шаблон фич (1).xlsx`
 
-### Russian onboarding materials
+### Русскоязычные материалы для быстрого онбординга
 
 - [Open WebUI и BotHub на Habr](https://habr.com/ru/companies/bothub/articles/969952/)
 - [10 советов по Open WebUI](https://habr.com/ru/companies/hostkey/articles/843838/)
@@ -406,13 +404,13 @@ Agreed types:
 - [Whisper vs Vosk](https://habr.com/ru/articles/814057/)
 - [Бенчмарк ASR на русском](https://habr.com/ru/articles/938438/)
 - [Docker Compose + Nginx + SSL паттерн на VPS](https://habr.com/ru/sandbox/219682/)
-- [MWS GPT model hub news](https://mws.ru/news/mws-cloud-otkryvaet-dostup-k-odnoj-iz-krupnejshih-opensorsnyh-llm-v-mire/)
-- [MWS GPT function-calling and large-model news](https://mws.ru/news/mts-web-services-otkryvaet-dostup-k-sverhbolshim-kitajskim-yazykovym-modelyam-v-servise-mws-gpt/)
+- [Новость про MWS GPT Model Hub](https://mws.ru/news/mws-cloud-otkryvaet-dostup-k-odnoj-iz-krupnejshih-opensorsnyh-llm-v-mire/)
+- [Новость про большие модели и function calling в MWS GPT](https://mws.ru/news/mts-web-services-otkryvaet-dostup-k-sverhbolshim-kitajskim-yazykovym-modelyam-v-servise-mws-gpt/)
 
-### Live-confirmed facts
+### Подтверждённые живые факты
 
-- `GET /v1/models` exposed text, code, embeddings, vision, ASR, and image-generation families
-- image generation endpoint responded successfully
-- ASR endpoint exists and validates media type
-- text-only chat responded successfully
-- exact VLM image payload still needs a dedicated spike
+- `GET /v1/models` показал text, code, embeddings, vision, ASR и image-generation группы
+- image generation endpoint отвечает
+- ASR endpoint существует и валидирует media type
+- обычный текстовый чат отвечает
+- точный VLM image payload всё ещё требует отдельного spike
