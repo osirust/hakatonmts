@@ -7,7 +7,7 @@
 
 Актуальный официальный план старта по задаче от `10 апреля 2026` вынесен отдельно сюда:
 
-- [Официальный план старта GPTHub от 10 апреля 2026](/E:/хакатон/мтс/docs/gpthub-official-plan-2026-04-10.md)
+- [Официальный план старта GPTHub от 10 апреля 2026](docs/gpthub-official-plan-2026-04-10.md)
 
 Текущий код в репозитории реализует именно `GPTHub MVP`. Исследование по `LocalScript` и `WikiLive` включено ниже, чтобы команда могла быстро принять решение, не дергая материалы по кругу.
 
@@ -711,12 +711,12 @@ GPU почти не определяет успех. Если там появи�
 
 Ключевые файлы:
 
-- [app/main.py](/E:/хакатон/мтс/app/main.py)
-- [app/api/routes.py](/E:/хакатон/мтс/app/api/routes.py)
-- [app/services/chat.py](/E:/хакатон/мтс/app/services/chat.py)
-- [app/services/routing.py](/E:/хакатон/мтс/app/services/routing.py)
-- [open_webui/functions/gpthub_router_pipe.py](/E:/хакатон/мтс/open_webui/functions/gpthub_router_pipe.py)
-- [infra/docker-compose.yml](/E:/хакатон/мтс/infra/docker-compose.yml)
+- [app/main.py](app/main.py)
+- [app/api/routes.py](app/api/routes.py)
+- [app/services/chat.py](app/services/chat.py)
+- [app/services/routing.py](app/services/routing.py)
+- [open_webui/functions/gpthub_router_pipe.py](open_webui/functions/gpthub_router_pipe.py)
+- [infra/docker-compose.yml](infra/docker-compose.yml)
 
 ## 12. Быстрый запуск текущего MVP
 
@@ -775,15 +775,15 @@ curl -X POST "http://127.0.0.1:8000/memory/extract" ^
 
 В текущей локальной среде `docker` не установлен, поэтому runtime-подъем здесь не проверялся. Но deployment scaffold уже подготовлен:
 
-- [infra/docker-compose.yml](/E:/хакатон/мтс/infra/docker-compose.yml)
-- [infra/api.Dockerfile](/E:/хакатон/мтс/infra/api.Dockerfile)
+- [infra/docker-compose.yml](infra/docker-compose.yml)
+- [infra/api.Dockerfile](infra/api.Dockerfile)
 
 ## 15. Источники
 
 ### Хакатон и MWS
 
-- [Правила хакатона](/C:/Users/ggdro/Downloads/Приложение_1_Правила_проведения_внешнего_Хакатона_True_Tech_Hack%20(3).pdf)
-- [Политика MWS по персональным данным](/C:/Users/ggdro/Downloads/1772460823363-qrrp5o-mws_policy_personal_data.pdf)
+- `C:\Users\ggdro\Downloads\Приложение_1_Правила_проведения_внешнего_Хакатона_True_Tech_Hack (3).pdf`
+- `C:\Users\ggdro\Downloads\1772460823363-qrrp5o-mws_policy_personal_data.pdf`
 - [MWS GPT](https://mws.ru/services/mws-gpt/)
 - [MWS Octapi](https://mws.ru/dev-tools/octapi/)
 - [MWS Tables](https://mws.ru/dev-tools/mws-tables/)
